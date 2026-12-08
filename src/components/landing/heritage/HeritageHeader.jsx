@@ -8,7 +8,7 @@
 
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, X, Phone, Mail, Clock, Instagram, Facebook, Youtube } from 'lucide-react';
+import { Menu, X, Phone, Mail, Clock, Instagram, Facebook, Youtube, Linkedin } from 'lucide-react';
 import { getSiteConfig } from '../../../config/siteConfig';
 
 export default function HeritageHeader() {
@@ -42,7 +42,7 @@ export default function HeritageHeader() {
               <Clock size={13} /> {site.contact.hours}
             </div>
             {/* Social media icons */}
-            {(site.social?.instagram || site.social?.facebook || site.social?.youtube) && (
+            {(site.social?.instagram || site.social?.facebook || site.social?.youtube || site.social?.linkedin) && (
               <div className="flex items-center gap-3 ml-2 pl-4 border-l border-white/20">
                 {site.social.instagram && (
                   <a href={site.social.instagram} target="_blank" rel="noopener noreferrer"
@@ -60,6 +60,12 @@ export default function HeritageHeader() {
                   <a href={site.social.youtube} target="_blank" rel="noopener noreferrer"
                     className="text-white/60 hover:text-white transition-colors" aria-label="YouTube">
                     <Youtube size={14} />
+                  </a>
+                )}
+                {site.social.linkedin && (
+                  <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer"
+                    className="text-white/60 hover:text-white transition-colors" aria-label="LinkedIn">
+                    <Linkedin size={14} />
                   </a>
                 )}
               </div>
@@ -148,7 +154,7 @@ export default function HeritageHeader() {
               Portal Login
             </Link>
             {/* Social icons in mobile menu */}
-            {(site.social?.instagram || site.social?.facebook || site.social?.youtube) && (
+            {(site.social?.instagram || site.social?.facebook || site.social?.youtube || site.social?.linkedin) && (
               <div className="flex items-center gap-4 pt-2 border-t border-gray-100 mt-1">
                 {site.social.instagram && (
                   <a href={site.social.instagram} target="_blank" rel="noopener noreferrer"
@@ -166,6 +172,12 @@ export default function HeritageHeader() {
                   <a href={site.social.youtube} target="_blank" rel="noopener noreferrer"
                     className="text-gray-400 hover:text-brand-600 transition-colors">
                     <Youtube size={18} />
+                  </a>
+                )}
+                {site.social.linkedin && (
+                  <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer"
+                    className="text-gray-400 hover:text-brand-600 transition-colors">
+                    <Linkedin size={18} />
                   </a>
                 )}
               </div>
