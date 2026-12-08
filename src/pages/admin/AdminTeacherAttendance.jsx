@@ -114,7 +114,7 @@ export default function AdminTeacherAttendance() {
       } else {
         const data = await svc.checkOut(teacher.id, dataUrl);
         updateRecord(teacher.id, data.record);
-        showToastMsg('success', data.halfDay ? 'Checked out — marked as Half Day' : 'Checked out');
+        showToastMsg('success', 'Checked out');
       }
     } catch (err) {
       showToastMsg('error', err.response?.data?.message || 'Action failed');

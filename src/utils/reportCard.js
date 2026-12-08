@@ -395,10 +395,10 @@ const STYLES = `
           display: flex; flex-direction: column; }
   .hdr { display: flex; align-items: center; gap: 16px; border-bottom: 2px solid #333;
          padding-bottom: 10px; }
-  .hdr .logo { width: 64px; height: 64px; object-fit: contain; }
+  .hdr .logo { width: 96px; height: 96px; object-fit: contain; }
   .hdr-txt { flex: 1; text-align: center; }
-  .hdr-txt h1 { margin: 0; font-size: 22px; letter-spacing: .5px; text-transform: uppercase; }
-  .hdr-txt .addr { font-size: 11px; color: #444; margin-top: 2px; }
+  .hdr-txt h1 { margin: 0; font-size: 30px; letter-spacing: .5px; text-transform: uppercase; }
+  .hdr-txt .addr { font-size: 14px; color: #444; margin-top: 3px; }
   .hdr-txt .sub { font-size: 13px; font-weight: 700; margin-top: 4px; }
   .hdr-txt .session { font-size: 12px; font-weight: 700; letter-spacing: .5px; margin-top: 2px; }
   .hdr-board { width: 84px; flex-shrink: 0; text-align: center; }
