@@ -49,8 +49,8 @@ const idealradiant = {
   stats: [
     { value: 'Since 2000', label: 'Serving the community' },
     { value: 'Up to Class 8', label: 'Pre-Primary to Middle' },
-    { value: '500+', label: 'Students' },   // TODO: confirm real number
-    { value: '25+', label: 'Teachers' },     // TODO: confirm real number
+    { value: '750+', label: 'Students' },
+    { value: '35+', label: 'Teachers' },
   ],
 
   // ---- About (real text from the school's site) --------------------------
@@ -119,8 +119,9 @@ const idealradiant = {
 
   social: {
     facebook: 'https://www.facebook.com/p/Ideal-Radiant-Public-School-100063781460038/',
-    instagram: '',
-    youtube: '',
+    instagram: 'https://www.instagram.com/irpsofficial',
+    youtube: 'https://youtube.com/@irpsschool',
+    linkedin: 'https://www.linkedin.com/in/irps-school-882749283',
   },
 };
 
