@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import studentService from '@/services/studentService';
 import { printTransferCertificate, dateInWords, fmtDateDMY } from '@/utils/transferCertificate';
-import { Loader2, Printer, FileSignature } from 'lucide-react';
+import { Loader2, Printer, FileSignature, Search } from 'lucide-react';
 
 const inputCls = 'px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-brand-400 bg-white w-full';
 const todayDMY = () => fmtDateDMY(new Date());
@@ -18,21 +18,38 @@ const BLANK = {
 
 export default function TransferCertificateTab({ classes }) {
   const [selectedClass, setSelectedClass] = useState('');
+  const [search, setSearch] = useState('');
   const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(false);
   const [selectedStudent, setSelectedStudent] = useState('');
   const [form, setForm] = useState({ ...BLANK });
 
+  // Debounce the search box so we don't hit the API on every keystroke.
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   useEffect(() => {
-    if (!selectedClass) { setStudents([]); setSelectedStudent(''); return; }
+    const t = setTimeout(() => setDebouncedSearch(search.trim()), 300);
+    return () => clearTimeout(t);
+  }, [search]);
+
+  // Load the student list whenever the class filter or the search term changes.
+  // Either is enough on its own (search matches name OR admission number across
+  // all classes); with no class and no search we show nothing.
+  useEffect(() => {
+    if (!selectedClass && !debouncedSearch) {
+      setStudents([]); setSelectedStudent(''); setForm({ ...BLANK, issueDate: todayDMY() });
+      return;
+    }
     setLoading(true);
-    studentService.getStudents({ class_id: selectedClass })
+    const params = {};
+    if (selectedClass) params.class_id = selectedClass;
+    if (debouncedSearch) params.search = debouncedSearch;
+    studentService.getStudents(params)
       .then((res) => setStudents(res.students || []))
       .catch((err) => { console.error(err); setStudents([]); })
       .finally(() => setLoading(false));
     setSelectedStudent('');
     setForm({ ...BLANK, issueDate: todayDMY() });
-  }, [selectedClass]);
+  }, [selectedClass, debouncedSearch]);
 
   const onPickStudent = (id) => {
     setSelectedStudent(id);
@@ -81,19 +98,33 @@ export default function TransferCertificateTab({ classes }) {
       {/* selectors */}
       <div className="bg-white border border-gray-200 rounded-2xl px-5 py-4">
         <div className="flex flex-wrap items-end gap-3">
-          <div className="flex flex-col gap-1 min-w-[180px]">
-            <label className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Class</label>
+          <div className="flex flex-col gap-1 min-w-[160px]">
+            <label className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Class (optional)</label>
             <select value={selectedClass} onChange={(e) => setSelectedClass(e.target.value)} className={inputCls}>
-              <option value="">— Select a class —</option>
+              <option value="">— Any class —</option>
               {classes.map((c) => <option key={c.id} value={c.id}>{c.class_name}-{c.section}</option>)}
             </select>
           </div>
-          <div className="flex flex-col gap-1 min-w-[220px]">
+          <div className="flex flex-col gap-1 flex-1 min-w-[220px]">
+            <label className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Search (name / admission no.)</label>
+            <div className="relative">
+              <Search className="w-4 h-4 text-gray-300 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Type a name or admission number…"
+                className={inputCls + ' pl-9'}
+              />
+            </div>
+          </div>
+          <div className="flex flex-col gap-1 min-w-[260px]">
             <label className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Student</label>
-            <select value={selectedStudent} onChange={(e) => onPickStudent(e.target.value)} className={inputCls} disabled={!selectedClass || loading}>
-              <option value="">{loading ? 'Loading…' : '— Select a student —'}</option>
+            <select value={selectedStudent} onChange={(e) => onPickStudent(e.target.value)} className={inputCls} disabled={(!selectedClass && !debouncedSearch) || loading}>
+              <option value="">{loading ? 'Loading…' : students.length ? `— Select a student (${students.length}) —` : (!selectedClass && !debouncedSearch) ? '— Pick a class or search —' : '— No matches —'}</option>
               {students.map((s) => (
-                <option key={s.id} value={s.id}>{s.roll_number}. {s.user?.name} ({s.admission_number})</option>
+                <option key={s.id} value={s.id}>
+                  {s.user?.name} · {s.admission_number}{s.class ? ` · ${s.class.class_name}-${s.class.section}` : ''}
+                </option>
               ))}
             </select>
           </div>
@@ -135,7 +166,7 @@ export default function TransferCertificateTab({ classes }) {
       ) : (
         <div className="bg-white border border-gray-200 rounded-2xl p-12 text-center text-gray-400 flex flex-col items-center gap-2">
           <FileSignature className="w-8 h-8 text-gray-300" />
-          Select a class and student to prepare a Transfer Certificate.
+          Search by name or admission number — or pick a class — then select a student to prepare a Transfer Certificate.
         </div>
       )}
     </div>
