@@ -1,8 +1,20 @@
+import { Facebook, Instagram, Youtube, Linkedin } from 'lucide-react';
 import { getSiteConfig } from '../../config/siteConfig';
+
+// Social platforms, in display order, each with its brand colour and icon.
+const SOCIALS = [
+  { key: 'facebook',  label: 'Facebook',  Icon: Facebook,  color: '#1877F2' },
+  { key: 'instagram', label: 'Instagram', Icon: Instagram, color: '#E4405F' },
+  { key: 'youtube',   label: 'YouTube',   Icon: Youtube,   color: '#FF0000' },
+  { key: 'linkedin',  label: 'LinkedIn',  Icon: Linkedin,  color: '#0A66C2' },
+];
 
 export default function Hero() {
   const site = getSiteConfig();
   const { hero, stats } = site;
+
+  // Only show platforms the school has actually set a URL for.
+  const socials = SOCIALS.filter((s) => site.social?.[s.key]);
 
   // Split the heading so the highlighted word gets the accent colour
   const parts = hero.highlight
@@ -51,6 +63,31 @@ export default function Hero() {
             {hero.secondaryCta.label}
           </a>
         </div>
+
+        {/* Follow us — highlighted social links */}
+        {socials.length > 0 && (
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mt-9 animate-fade-up animate-start delay-300">
+            <span className="text-sm font-semibold uppercase tracking-wide text-brand-600">
+              Follow us
+            </span>
+            <div className="flex items-center gap-3">
+              {socials.map(({ key, label, Icon, color }) => (
+                <a
+                  key={key}
+                  href={site.social[key]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className="w-11 h-11 rounded-full flex items-center justify-center text-white shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-card"
+                  style={{ backgroundColor: color }}
+                >
+                  <Icon size={20} strokeWidth={2} />
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Stats strip */}
