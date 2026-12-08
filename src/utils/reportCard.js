@@ -395,14 +395,14 @@ const STYLES = `
           display: flex; flex-direction: column; }
   .hdr { display: flex; align-items: center; gap: 16px; border-bottom: 2px solid #333;
          padding-bottom: 10px; }
-  .hdr .logo { width: 96px; height: 96px; object-fit: contain; }
+  .hdr .logo { width: 118px; height: 118px; object-fit: contain; }
   .hdr-txt { flex: 1; text-align: center; }
-  .hdr-txt h1 { margin: 0; font-size: 30px; letter-spacing: .5px; text-transform: uppercase; }
-  .hdr-txt .addr { font-size: 14px; color: #444; margin-top: 3px; }
-  .hdr-txt .sub { font-size: 13px; font-weight: 700; margin-top: 4px; }
-  .hdr-txt .session { font-size: 12px; font-weight: 700; letter-spacing: .5px; margin-top: 2px; }
-  .hdr-board { width: 84px; flex-shrink: 0; text-align: center; }
-  .hdr-board-logo { width: 72px; height: 72px; object-fit: contain; }
+  .hdr-txt h1 { margin: 0; font-size: 18pt; letter-spacing: .5px; text-transform: uppercase; }
+  .hdr-txt .addr { font-size: 14pt; color: #444; margin-top: 3px; }
+  .hdr-txt .sub { font-size: 14pt; font-weight: 700; margin-top: 4px; }
+  .hdr-txt .session { font-size: 14pt; font-weight: 700; letter-spacing: .5px; margin-top: 2px; }
+  .hdr-board { width: 104px; flex-shrink: 0; text-align: center; }
+  .hdr-board-logo { width: 96px; height: 96px; object-fit: contain; }
   .hdr-board-txt { font-size: 11px; font-weight: 700; color: #333; line-height: 1.25; }
   table { border-collapse: collapse; width: 100%; }
   .info { margin: 12px 0; }
@@ -431,12 +431,16 @@ const STYLES = `
   .coscho td.att-cell { padding: 0; }
   .coscho th:nth-child(4), .coscho td.scale-cell { width: 28%; }
   .coscho .cs-area { font-weight: 600; }
-  /* Attendance: a bordered table with blank cells the class teacher fills by hand. */
+  /* Attendance: the 3 rows sit inside ONE box (no inner dividers); the class
+     teacher writes the counts on the dotted lines. */
   .att-tbl { width: 100%; height: 100%; border-collapse: collapse; }
-  .att-tbl td { border: 1px solid #999; padding: 5px 6px; font-size: 11px; }
+  .att-tbl td { border: none; padding: 5px 6px; font-size: 11px; }
   .att-tbl .att-k { text-align: left; }
-  .att-tbl .att-b { width: 34%; }
-  .scale-line { display: flex; justify-content: space-between; gap: 8px; padding: 1px 0; }
+  .att-tbl .att-b { width: 34%; border-bottom: 1px dotted #999; }
+  /* Grading scale: a line between each grade row. */
+  .scale-line { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0;
+                border-bottom: 1px solid #bbb; }
+  .scale-line:last-child { border-bottom: none; }
   .scale-line .scale-g { font-weight: 700; width: 26px; }
   .remark { margin-top: 10px; font-size: 12px; border: 1px solid #999; padding: 8px;
             min-height: 44px; }
