@@ -3,8 +3,9 @@ import studentService from '@/services/studentService';
 import { getClassReportCards } from '@/services/reportService';
 import { getSiteConfig } from '@/config/siteConfig';
 import { printReportCards, computeGrade } from '@/utils/reportCard';
+import TransferCertificateTab from '@/components/admin/TransferCertificateTab';
 import { EXAM_TYPES } from '@/constants';
-import { FileText, Loader2, Download, Printer, Search } from 'lucide-react';
+import { FileText, Loader2, Download, Printer, Search, FileSignature } from 'lucide-react';
 
 const filterCls = 'px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-brand-400 bg-white';
 
@@ -15,6 +16,7 @@ const AdminReports = () => {
   const [search, setSearch] = useState('');
   const [data, setData] = useState(null); // { class, session, students }
   const [loading, setLoading] = useState(false);
+  const [tab, setTab] = useState('reports'); // 'reports' | 'tc'
 
   // Load classes once.
   useEffect(() => {
@@ -142,10 +144,29 @@ const AdminReports = () => {
           <FileText className="w-6 h-6 text-brand-500" /> Student Reports
         </h1>
         <p className="text-gray-400 text-sm mt-1">
-          View marks per student and download report cards (one page per student).
+          View marks per student, download report cards, or issue a transfer certificate.
         </p>
       </div>
 
+      {/* Tabs */}
+      <div className="flex gap-2 border-b border-gray-200">
+        <button
+          onClick={() => setTab('reports')}
+          className={`px-4 py-2 text-sm font-semibold border-b-2 -mb-px transition-colors ${tab === 'reports' ? 'border-brand-500 text-brand-600' : 'border-transparent text-gray-400 hover:text-gray-600'}`}
+        >
+          Report Cards
+        </button>
+        <button
+          onClick={() => setTab('tc')}
+          className={`flex items-center gap-1.5 px-4 py-2 text-sm font-semibold border-b-2 -mb-px transition-colors ${tab === 'tc' ? 'border-brand-500 text-brand-600' : 'border-transparent text-gray-400 hover:text-gray-600'}`}
+        >
+          <FileSignature className="w-4 h-4" /> Transfer Certificate
+        </button>
+      </div>
+
+      {tab === 'tc' && <TransferCertificateTab classes={classes} />}
+
+      {tab === 'reports' && (<>
       {/* Filters */}
       <div className="bg-white border border-gray-200 rounded-2xl px-5 py-4">
         <div className="flex flex-wrap items-end gap-3">
@@ -261,6 +282,7 @@ const AdminReports = () => {
           </div>
         </div>
       )}
+      </>)}
     </div>
   );
 };
