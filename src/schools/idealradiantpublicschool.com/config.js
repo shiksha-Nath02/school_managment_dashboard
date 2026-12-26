@@ -68,6 +68,14 @@ const idealradiant = {
       'Focus on academics, character, and well-being',
     ],
     image: '/schools/idealradiantpublicschool.com/students.jpg',
+    // Photo collage shown in the About section (first image is the large feature).
+    collage: [
+      '/schools/idealradiantpublicschool.com/campus.jpg',
+      '/schools/idealradiantpublicschool.com/classrooms.jpg',
+      '/schools/idealradiantpublicschool.com/students.jpg',
+      '/schools/idealradiantpublicschool.com/sports.jpg',
+      '/schools/idealradiantpublicschool.com/activities.jpg',
+    ],
   },
 
   // ---- Academics / programs (school goes UP TO CLASS 8 — no secondary) ---
