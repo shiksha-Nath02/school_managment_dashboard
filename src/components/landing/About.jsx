@@ -7,11 +7,33 @@ export default function About() {
   return (
     <section id="about" className="py-20 px-6 md:px-12 max-w-7xl mx-auto">
       <div className="grid md:grid-cols-2 gap-12 items-center">
-        {/* Image placeholder */}
+        {/* Image: a photo collage if provided, else a single photo, else a placeholder */}
         <div className="animate-fade-up animate-start">
-          <div className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-brand-100 to-brand-50 border border-brand-100 flex items-center justify-center shadow-soft">
-            <span className="text-brand-300 text-sm font-medium">School photo here</span>
-          </div>
+          {about.collage?.length ? (
+            <div className="aspect-[4/3] grid grid-cols-4 grid-rows-3 gap-2">
+              <img
+                src={about.collage[0]}
+                alt={about.title}
+                className="col-span-4 row-span-2 w-full h-full object-cover rounded-2xl shadow-soft"
+              />
+              {about.collage.slice(1, 5).map((src, i) => (
+                <img
+                  key={i}
+                  src={src}
+                  alt=""
+                  className="w-full h-full object-cover rounded-xl shadow-soft"
+                />
+              ))}
+            </div>
+          ) : about.image ? (
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-soft">
+              <img src={about.image} alt={about.title} className="w-full h-full object-cover" />
+            </div>
+          ) : (
+            <div className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-brand-100 to-brand-50 border border-brand-100 flex items-center justify-center shadow-soft">
+              <span className="text-brand-300 text-sm font-medium">School photo here</span>
+            </div>
+          )}
         </div>
 
         {/* Text */}
