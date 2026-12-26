@@ -57,6 +57,7 @@ import AdminStudentsPage from './pages/admin/AdminStudents';
 import AdminTeachersPage from './pages/admin/AdminTeachers';
 import AdminAddTeacherPage from './pages/admin/AdminAddTeacher';
 import AdminRemoveStudentPage from './pages/admin/AdminRemoveStudent';
+import AdminInactiveStudents from './pages/admin/AdminInactiveStudents';
 import AdminWebsite from './pages/admin/AdminWebsite';
 import AdminReports from './pages/admin/AdminReports';
 import AdminStudentAttendance from './pages/admin/AdminStudentAttendance';
@@ -143,6 +144,7 @@ export default function App() {
         <Route path="add-student" element={<AdminAddStudent />} />
         <Route path="add-teacher" element={<AdminAddTeacherPage />} />
         <Route path="remove-student" element={<AdminRemoveStudentPage />} />
+        <Route path="inactive-students" element={<AdminInactiveStudents />} />
         <Route path="session" element={<AdminSessionSetup />} />
         <Route path="holidays" element={<AdminHolidays />} />
         <Route path="website" element={<AdminWebsite />} />

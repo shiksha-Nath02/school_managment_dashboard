@@ -31,6 +31,11 @@ const studentService = {
     return response.data;
   },
 
+  reactivateStudent: async (id) => {
+    const response = await api.post(`/admin/students/${id}/reactivate`);
+    return response.data;
+  },
+
   getStudentAttendance: async (id, params = {}) => {
     const response = await api.get(`/admin/students/${id}/attendance`, { params });
     return response.data;
