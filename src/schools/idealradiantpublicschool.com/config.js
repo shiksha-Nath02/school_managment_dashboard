@@ -42,7 +42,7 @@ const idealradiant = {
       'A nurturing and inclusive learning community in Shiv Vihar, New Delhi — dedicated to high-quality education and the holistic development of every child up to Class 8.',
     primaryCta: { label: 'Admission Enquiry', href: '#contact' },
     secondaryCta: { label: 'Explore Academics', href: '#academics' },
-    image: '', // TODO: S3 URL of a wide campus/building photo
+    image: '/schools/idealradiantpublicschool.com/campus.jpg',
   },
 
   // ---- Quick stats (TODO: confirm the numeric figures with the school) ---
@@ -67,7 +67,7 @@ const idealradiant = {
       'Child-centered, holistic approach',
       'Focus on academics, character, and well-being',
     ],
-    image: '', // TODO: S3 URL of a school/students photo
+    image: '/schools/idealradiantpublicschool.com/students.jpg',
   },
 
   // ---- Academics / programs (school goes UP TO CLASS 8 — no secondary) ---
@@ -87,14 +87,16 @@ const idealradiant = {
     { icon: '🎨', title: 'Arts & Music', desc: 'Dedicated spaces to nurture every child’s creativity.', image: '' },
   ],
 
-  // ---- Gallery (re-host real photos on S3, then paste `src` URLs) ---------
+  // ---- Gallery -----------------------------------------------------------
+  // Static landing-page photos (served from public/schools/<domain>/). NOTE:
+  // these are a FALLBACK — if the school uploads photos via the admin
+  // "Gallery & Notices" tab, those replace this list in the Gallery section.
   gallery: [
-    { label: 'Our Campus', src: '' },
-    { label: 'Classrooms', src: '' },
-    { label: 'Activities', src: '' },
-    { label: 'Sports', src: '' },
-    { label: 'Events', src: '' },
-    { label: 'Students', src: '' },
+    { label: 'Our Campus', src: '/schools/idealradiantpublicschool.com/campus.jpg' },
+    { label: 'Classrooms', src: '/schools/idealradiantpublicschool.com/classrooms.jpg' },
+    { label: 'Activities', src: '/schools/idealradiantpublicschool.com/activities.jpg' },
+    { label: 'Sports', src: '/schools/idealradiantpublicschool.com/sports.jpg' },
+    { label: 'Students', src: '/schools/idealradiantpublicschool.com/students.jpg' },
   ],
 
   // ---- Ticker headlines --------------------------------------------------
