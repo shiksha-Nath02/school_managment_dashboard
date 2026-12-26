@@ -199,7 +199,8 @@ export const SIDEBAR_NAV = {
         { key: 'holidays', label: 'Holidays', icon: 'CalendarOff', path: '/admin/holidays' },
         { key: 'add-student', label: 'Add Student', icon: 'UserPlus', path: '/admin/add-student' },
         { key: 'add-teacher', label: 'Add Teacher', icon: 'UserPlus', path: '/admin/add-teacher' },
-        { key: 'remove-student', label: 'Remove Student', icon: 'UserMinus', path: '/admin/remove-student' },
+        { key: 'remove-student', label: 'Deactivate Student', icon: 'UserMinus', path: '/admin/remove-student' },
+        { key: 'inactive-students', label: 'Inactive Students', icon: 'UserCheck', path: '/admin/inactive-students' },
       ],
     },
     {

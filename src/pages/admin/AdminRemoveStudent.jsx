@@ -41,11 +41,11 @@ export default function AdminRemoveStudent() {
     if (!confirmId) return;
     try {
       await studentService.removeStudent(confirmId);
-      showToast('success', 'Student removed successfully');
+      showToast('success', 'Student deactivated successfully');
       setStudents((prev) => prev.map((s) => s.id === confirmId ? { ...s, status: 'inactive' } : s));
       setConfirmId(null);
     } catch (err) {
-      showToast('error', err.response?.data?.message || 'Failed to remove student');
+      showToast('error', err.response?.data?.message || 'Failed to deactivate student');
       setConfirmId(null);
     }
   };
@@ -71,8 +71,8 @@ export default function AdminRemoveStudent() {
                 <UserX className="w-5 h-5 text-red-500" />
               </div>
               <div>
-                <h3 className="font-display font-bold text-gray-900">Remove student?</h3>
-                <p className="text-sm text-gray-400">Account will be deactivated. Data is preserved.</p>
+                <h3 className="font-display font-bold text-gray-900">Deactivate student?</h3>
+                <p className="text-sm text-gray-400">Are you sure? They'll lose login access. Data is preserved and they can be reactivated later.</p>
               </div>
             </div>
             {confirmStudent && (
@@ -84,7 +84,7 @@ export default function AdminRemoveStudent() {
               </div>
             )}
             <div className="flex gap-3">
-              <button onClick={handleRemove} className="flex-1 py-2.5 bg-red-500 text-white rounded-xl text-sm font-semibold hover:bg-red-600 transition-all">Remove</button>
+              <button onClick={handleRemove} className="flex-1 py-2.5 bg-red-500 text-white rounded-xl text-sm font-semibold hover:bg-red-600 transition-all">Deactivate</button>
               <button onClick={() => setConfirmId(null)} className="flex-1 py-2.5 border border-gray-200 text-gray-600 rounded-xl text-sm font-semibold hover:bg-gray-50 transition-all">Cancel</button>
             </div>
           </div>
@@ -93,14 +93,14 @@ export default function AdminRemoveStudent() {
 
       {/* Header */}
       <div>
-        <h1 className="font-display text-2xl font-bold text-gray-900">Remove Student</h1>
+        <h1 className="font-display text-2xl font-bold text-gray-900">Deactivate Student</h1>
         <p className="text-sm text-gray-400 mt-1">Search for a student to deactivate their account.</p>
       </div>
 
       {/* Info banner */}
       <div className="flex items-start gap-3 bg-amber-50 border border-amber-200 text-amber-700 text-sm px-5 py-4 rounded-xl">
         <AlertCircle size={18} className="mt-0.5 shrink-0" />
-        <span>Removing a student is a soft delete — all attendance, marks, and fee history are preserved. The student loses login access and is marked as inactive.</span>
+        <span>Deactivating a student is a soft action — all attendance, marks, and fee history are preserved. The student loses login access and is marked as inactive. You can reactivate them anytime from the <span className="font-semibold">Inactive Students</span> tab.</span>
       </div>
 
       {/* Search */}
@@ -164,7 +164,7 @@ export default function AdminRemoveStudent() {
                           onClick={() => setConfirmId(s.id)}
                           className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-red-200 text-red-500 text-xs font-semibold hover:bg-red-50 transition-all"
                         >
-                          <Trash2 className="w-3.5 h-3.5" /> Remove
+                          <UserX className="w-3.5 h-3.5" /> Deactivate
                         </button>
                       )}
                     </div>
